@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: resqon
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - resqon-net
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/resqon
+    ports:
+      - "8000:8000"
+    networks:
+      - resqon-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    networks:
+      - resqon-net
+
+volumes:
+  db-data:
+
+networks:
+  resqon-net:
+    driver: bridge

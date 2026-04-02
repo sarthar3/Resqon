@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-jose
+passlib[bcrypt]
+python-multipart
+pydantic
+pytest
+httpx
+redis
+geopy
+requests
+google-generativeai
+python-dotenv

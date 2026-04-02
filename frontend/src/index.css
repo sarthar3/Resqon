@@ -1,0 +1,229 @@
+/* ===============================
+   TAILWIND
+=============================== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ===============================
+   GLOBAL THEME VARIABLES
+=============================== */
+:root {
+  --bg: #ffffff;
+  --card: rgba(255,255,255,0.98);
+  --glass: rgba(255,255,255,0.95);
+  --accent: #2563eb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+
+
+/* ===============================
+   BASE LAYOUT
+=============================== */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply text-slate-900 antialiased;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  background: linear-gradient(135deg, #f3f4f6 0%, #ffffff 50%, #f0f9ff 100%);
+
+  overflow-x: hidden;
+}
+
+
+/* ===============================
+   GLASS CARD
+=============================== */
+.card-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.02)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+
+/* ===============================
+   HOVER GLOW
+=============================== */
+.glow-hover {
+  transition: all 0.25s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 10px 40px rgba(255,90,60,0.18);
+  transform: translateY(-4px);
+}
+
+
+/* ===============================
+   EMERGENCY BUTTON
+=============================== */
+.btn-emergency {
+  @apply bg-gradient-to-r from-red-500 to-orange-500
+         text-white font-semibold rounded-2xl
+         px-6 py-3 transition-all;
+
+  box-shadow: 0 0 25px rgba(255,60,60,0.5);
+}
+
+.btn-emergency:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 45px rgba(255,60,60,0.7);
+}
+
+
+/* ===============================
+   SOS BUTTON (BIG)
+=============================== */
+.sos-button {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff4d4d, #d40000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  border: none;
+  animation: pulse-glow 1.5s infinite;
+}
+
+.sos-button:hover {
+  transform: scale(1.05);
+}
+
+
+/* ===============================
+   STATUS BADGES
+=============================== */
+.badge-pending {
+  @apply bg-yellow-400 text-slate-900 rounded-full px-3 py-1 text-xs font-medium;
+}
+
+.badge-in_progress {
+  @apply bg-orange-500 text-white rounded-full px-3 py-1 text-xs font-medium;
+}
+
+.badge-resolved {
+  @apply bg-green-500 text-white rounded-full px-3 py-1 text-xs font-medium;
+}
+
+
+/* ===============================
+   SHIMMER LOADING
+=============================== */
+.shimmer {
+  @apply animate-pulse bg-gradient-to-r from-slate-700 via-slate-600 to-slate-700 rounded-xl;
+}
+
+
+/* ===============================
+   ALERT POPUP ANIMATION
+=============================== */
+@keyframes slide-in {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.4s ease-out;
+}
+
+
+/* ===============================
+   SOS GLOW EFFECT
+=============================== */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 rgba(255,60,60,0.5); }
+  50% { box-shadow: 0 0 40px rgba(255,60,60,0.8); }
+  100% { box-shadow: 0 0 0 rgba(255,60,60,0.5); }
+}
+
+.sos-glow {
+  animation: pulse-glow 1.5s infinite;
+}
+
+
+/* ===============================
+   SCREEN FLASH EFFECT
+=============================== */
+@keyframes flash {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-flash {
+  animation: flash 0.6s ease-out;
+}
+
+
+/* ===============================
+   COMMAND CENTER ALERT FLASH
+=============================== */
+@keyframes dangerFlash {
+  0% { background: rgba(255,0,0,0); }
+  50% { background: rgba(255,0,0,0.15); }
+  100% { background: rgba(255,0,0,0); }
+}
+
+.command-alert-flash {
+  animation: dangerFlash 1.2s infinite;
+}
+
+
+/* ===============================
+   SLOW SPINNER
+=============================== */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+
+/* ===============================
+   PREMIUM SCROLLBAR
+=============================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
